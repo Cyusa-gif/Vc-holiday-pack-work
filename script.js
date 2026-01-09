@@ -254,8 +254,8 @@ function handleFormSubmit(e) {
         el.classList.remove('input-valid', 'input-invalid');
     });
     
-    // Show success message
-    alert('✅ Registration successful! Your data has been saved.');
+    // Show success notification
+    showNotification('✅ Registration successful! Your data has been saved.');
     
     // Reload submissions
     loadSubmissions();
@@ -355,6 +355,19 @@ function clearAllData() {
     if (confirm('⚠️ Are you sure you want to delete ALL registrations? This cannot be undone.')) {
         localStorage.removeItem(STORAGE_KEY);
         loadSubmissions();
-        alert('✅ All data has been cleared.');
+        showNotification('✅ All data has been cleared.');
     }
+}
+
+// Show Notification
+function showNotification(message) {
+    const notification = document.createElement('div');
+    notification.className = 'notification';
+    notification.textContent = message;
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.style.animation = 'slideInRight 0.3s ease reverse';
+        setTimeout(() => notification.remove(), 300);
+    }, 3000);
 }
