@@ -1,0 +1,324 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #667eea;
+    --secondary-color: #764ba2;
+    --success-color: #48bb78;
+    --danger-color: #f56565;
+    --warning-color: #ed8936;
+    --light-gray: #f7fafc;
+    --dark-gray: #2d3748;
+    --border-color: #cbd5e0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: var(--dark-gray);
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+header {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    padding: 40px 30px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+header p {
+    font-size: 1.1em;
+    opacity: 0.9;
+}
+
+main {
+    padding: 40px 30px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+section h2 {
+    font-size: 1.5em;
+    margin-bottom: 25px;
+    color: var(--primary-color);
+    border-bottom: 3px solid var(--primary-color);
+    padding-bottom: 10px;
+}
+
+.form-section {
+    flex: 1;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--dark-gray);
+    font-size: 0.95em;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select {
+    padding: 12px 15px;
+    border: 2px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 1em;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    background-color: var(--light-gray);
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background-color: white;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+input:invalid,
+select:invalid {
+    border-color: var(--danger-color);
+}
+
+input.success,
+select.success {
+    border-color: var(--success-color);
+    background-color: rgba(72, 187, 120, 0.05);
+}
+
+.error-message {
+    color: var(--danger-color);
+    font-size: 0.85em;
+    margin-top: 5px;
+    min-height: 18px;
+    display: block;
+    font-weight: 500;
+}
+
+.success-message {
+    color: var(--success-color);
+    font-size: 0.85em;
+    margin-top: 5px;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-danger {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-secondary {
+    background-color: var(--warning-color);
+    color: white;
+    width: 100%;
+}
+
+.btn-secondary:hover {
+    background-color: #d97706;
+}
+
+.btn-danger {
+    background-color: var(--danger-color);
+    color: white;
+    margin-top: 15px;
+}
+
+.btn-danger:hover {
+    background-color: #e53e3e;
+}
+
+.btn-remove {
+    background-color: var(--danger-color);
+    color: white;
+    padding: 8px 12px;
+    font-size: 0.85em;
+    margin-top: 8px;
+    width: auto;
+}
+
+.btn-remove:hover {
+    background-color: #e53e3e;
+}
+
+#dynamicFieldsContainer {
+    margin-top: 20px;
+}
+
+.dynamic-field-group {
+    background-color: var(--light-gray);
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    border-left: 4px solid var(--warning-color);
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dynamic-field-group input {
+    width: 100%;
+}
+
+/* Submissions Section */
+.submissions-section {
+    flex: 1;
+}
+
+.submissions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.submission-card {
+    background-color: var(--light-gray);
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 5px solid var(--success-color);
+    animation: slideIn 0.3s ease;
+}
+
+.submission-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+
+.submission-card p {
+    margin: 8px 0;
+    line-height: 1.6;
+    display: flex;
+    justify-content: space-between;
+}
+
+.submission-card strong {
+    color: var(--dark-gray);
+    min-width: 130px;
+}
+
+.submission-card .value {
+    color: var(--secondary-color);
+    font-weight: 500;
+}
+
+.empty-message {
+    text-align: center;
+    color: #a0aec0;
+    font-style: italic;
+    padding: 30px 0;
+}
+
+footer {
+    background-color: var(--dark-gray);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9em;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    main {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    header h1 {
+        font-size: 1.8em;
+    }
+
+    header p {
+        font-size: 1em;
+    }
+
+    .container {
+        margin: 0;
+        border-radius: 0;
+    }
+
+    body {
+        padding: 10px;
+    }
+
+    section h2 {
+        font-size: 1.3em;
+    }
+
+    .submission-card p {
+        flex-direction: column;
+    }
+}
+
+/* Real-time Validation Feedback */
+.input-valid {
+    border-color: var(--success-color) !important;
+    background-color: rgba(72, 187, 120, 0.05);
+}
+
+.input-invalid {
+    border-color: var(--danger-color) !important;
+    background-color: rgba(245, 101, 101, 0.05);
+}
