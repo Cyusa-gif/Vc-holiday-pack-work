@@ -217,7 +217,42 @@ select.success {
         transform: translateY(0);
     }
 }
+/* Statistics Section */
+.stats-section {
+    grid-column: 1 / -1;
+}
 
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.stat-card {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    padding: 25px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.stat-number {
+    font-size: 2.5em;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.stat-label {
+    font-size: 0.95em;
+    opacity: 0.9;
+}
+
+.stat-value {
+    font-size: 1.2em;
+    font-weight: 600;
+    margin-top: 10px;
+}
 .dynamic-field-group input {
     width: 100%;
 }

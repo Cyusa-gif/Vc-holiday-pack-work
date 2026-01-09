@@ -277,6 +277,7 @@ function loadSubmissions() {
     if (submissions.length === 0) {
         submissionsContainer.innerHTML = '<p class="empty-message">No registrations yet. Submit the form to see your data here.</p>';
         clearAllBtn.style.display = 'none';
+        updateStatistics(submissions);
         return;
     }
     
@@ -326,6 +327,8 @@ function loadSubmissions() {
         
         submissionsContainer.appendChild(card);
     });
+    
+    updateStatistics(submissions);
 }
 
 // Helper Functions
@@ -355,6 +358,39 @@ function clearAllData() {
     if (confirm('⚠️ Are you sure you want to delete ALL registrations? This cannot be undone.')) {
         localStorage.removeItem(STORAGE_KEY);
         loadSubmissions();
-        alert('✅ All data has been cleared.');
+        showNotification('✅ All data has been cleared.');
+    }
+}
+
+// Update Statistics
+function updateStatistics(submissions) {
+    if (submissions.length === 0) {
+        return;
+    }
+    
+    // Count by course
+    const courseCounts = {};
+    const experienceCounts = {};
+    
+    submissions.forEach(sub => {
+        courseCounts[sub.course] = (courseCounts[sub.course] || 0) + 1;
+        experienceCounts[sub.experience] = (experienceCounts[sub.experience] || 0) + 1;
+    });
+    
+    // Find most popular course
+    const mostPopularCourse = Object.keys(courseCounts).reduce((a, b) =>
+        courseCounts[a] > courseCounts[b] ? a : b
+    );
+    
+    // Update stat cards
+    const statCards = document.querySelectorAll('.stat-card');
+    if (statCards.length >= 3) {
+        statCards[0].querySelector('.stat-number').textContent = submissions.length;
+        statCards[1].querySelector('.stat-value').textContent = getCourseLabel(mostPopularCourse) + ' (' + courseCounts[mostPopularCourse] + ')';
+        
+        const expDistribution = Object.keys(experienceCounts)
+            .map(key => `${getExperienceLabel(key)}: ${experienceCounts[key]}`)
+            .join(' | ');
+        statCards[2].querySelector('.stat-value').textContent = expDistribution;
     }
 }
