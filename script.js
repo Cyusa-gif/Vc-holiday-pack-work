@@ -1,4 +1,21 @@
-// Form Elements
+// ===== CRIMSON ENTERTAINMENT ACADEMY - SPA APPLICATION =====
+
+// ===== CONSTANTS =====
+const STORAGE_KEY = 'crimson_registrations';
+const COURSES_DATA = {
+    'acting': { name: 'Acting & Performance', duration: '12 weeks', level: 'All Levels' },
+    'filmmaking': { name: 'Filmmaking & Cinematography', duration: '16 weeks', level: 'Intermediate+' },
+    'music': { name: 'Music Production', duration: '14 weeks', level: 'All Levels' },
+    'dance': { name: 'Dance & Choreography', duration: '10 weeks', level: 'All Levels' },
+    'comedy': { name: 'Comedy & Improv', duration: '8 weeks', level: 'Beginner+' },
+    'photography': { name: 'Photography Essentials', duration: '6 weeks', level: 'Beginner' }
+};
+
+// ===== STATE MANAGEMENT =====
+let dynamicFieldCount = 0;
+let currentPage = 'home';
+
+// ===== DOM ELEMENTS =====
 const form = document.getElementById('registrationForm');
 const fullNameInput = document.getElementById('fullName');
 const emailInput = document.getElementById('email');
@@ -9,37 +26,86 @@ const addFieldBtn = document.getElementById('addFieldBtn');
 const dynamicFieldsContainer = document.getElementById('dynamicFieldsContainer');
 const submissionsContainer = document.getElementById('submissionsContainer');
 const clearAllBtn = document.getElementById('clearAllBtn');
+const navButtons = document.querySelectorAll('.nav-btn');
+const pages = document.querySelectorAll('.page');
 
-// Storage Key
-const STORAGE_KEY = 'entertainmentRegistrations';
-let dynamicFieldCount = 0;
-
-// Initialize
+// ===== INITIALIZATION =====
 document.addEventListener('DOMContentLoaded', () => {
-    loadSubmissions();
     setupEventListeners();
+    loadSubmissions();
+    generateCoursesPage();
 });
 
-// Setup Event Listeners
+// ===== EVENT LISTENERS SETUP =====
 function setupEventListeners() {
+    // Form events
     form.addEventListener('submit', handleFormSubmit);
     addFieldBtn.addEventListener('click', addDynamicField);
     clearAllBtn.addEventListener('click', clearAllData);
 
-    // Real-time validation
-    fullNameInput.addEventListener('blur', validateFullName);
-    emailInput.addEventListener('blur', validateEmail);
-    phoneInput.addEventListener('blur', validatePhone);
-    courseSelect.addEventListener('change', validateCourse);
-    experienceSelect.addEventListener('change', validateExperience);
-
-    // Real-time feedback on input
+    // Input validation
+    fullNameInput.addEventListener('blur', () => validateFullName());
     fullNameInput.addEventListener('input', () => validateFullName(false));
+    
+    emailInput.addEventListener('blur', () => validateEmail());
     emailInput.addEventListener('input', () => validateEmail(false));
+    
+    phoneInput.addEventListener('blur', () => validatePhone());
     phoneInput.addEventListener('input', () => validatePhone(false));
+    
+    courseSelect.addEventListener('change', () => validateCourse());
+    experienceSelect.addEventListener('change', () => validateExperience());
+
+    // Navigation
+    navButtons.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const pageName = e.target.dataset.page;
+            navigateTo(pageName);
+        });
+    });
 }
 
-// Validation Functions
+// ===== NAVIGATION (SPA) =====
+function navigateTo(pageName) {
+    // Update active page
+    pages.forEach(page => page.classList.remove('active'));
+    document.getElementById(`${pageName}-page`).classList.add('active');
+
+    // Update active nav button
+    navButtons.forEach(btn => btn.classList.remove('active'));
+    document.querySelector(`[data-page="${pageName}"]`).classList.add('active');
+
+    // Reset form on navigation away from register
+    if (currentPage === 'register' && pageName !== 'register') {
+        form.reset();
+        dynamicFieldsContainer.innerHTML = '';
+        dynamicFieldCount = 0;
+        clearValidationStyles();
+    }
+
+    currentPage = pageName;
+    window.scrollTo(0, 0);
+}
+
+// Global function for onclick handlers
+function navigateTo(pageName) {
+    document.getElementById(`${pageName}-page`).classList.add('active');
+    pages.forEach(page => {
+        if (page.id !== `${pageName}-page`) {
+            page.classList.remove('active');
+        }
+    });
+    navButtons.forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.dataset.page === pageName) {
+            btn.classList.add('active');
+        }
+    });
+    currentPage = pageName;
+    window.scrollTo(0, 0);
+}
+
+// ===== VALIDATION FUNCTIONS =====
 function validateFullName(showError = true) {
     const value = fullNameInput.value.trim();
     const errorEl = document.getElementById('fullNameError');
@@ -173,42 +239,49 @@ function validateExperience(showError = true) {
     return true;
 }
 
-// Add Dynamic Field
+function clearValidationStyles() {
+    document.querySelectorAll('.input-valid, .input-invalid').forEach(el => {
+        el.classList.remove('input-valid', 'input-invalid');
+    });
+    document.querySelectorAll('.error-message').forEach(el => {
+        el.textContent = '';
+    });
+}
+
+// ===== DYNAMIC FIELDS =====
 function addDynamicField() {
     dynamicFieldCount++;
     const fieldId = `dynamicField${dynamicFieldCount}`;
     
     const fieldGroup = document.createElement('div');
-    fieldGroup.className = 'dynamic-field-group';
+    fieldGroup.className = 'skill-input-group';
     fieldGroup.id = `group${fieldId}`;
     fieldGroup.innerHTML = `
-        <label for="${fieldId}">Additional Interest #${dynamicFieldCount}</label>
         <input 
             type="text" 
             id="${fieldId}" 
             name="${fieldId}" 
-            placeholder="Enter additional interest or skill"
+            placeholder="Enter a skill or interest"
         >
-        <button type="button" class="btn-remove" onclick="removeDynamicField('group${fieldId}')">Remove Field</button>
+        <button type="button" class="skill-remove-btn" onclick="removeDynamicField('group${fieldId}')">Remove</button>
     `;
     
     dynamicFieldsContainer.appendChild(fieldGroup);
 }
 
-// Remove Dynamic Field
 function removeDynamicField(groupId) {
     const group = document.getElementById(groupId);
     if (group) {
-        group.style.animation = 'slideIn 0.3s ease reverse';
+        group.style.opacity = '0';
+        group.style.transform = 'translateX(-20px)';
         setTimeout(() => group.remove(), 300);
     }
 }
 
-// Handle Form Submit
+// ===== FORM SUBMISSION =====
 function handleFormSubmit(e) {
     e.preventDefault();
     
-    // Validate all fields
     const isFullNameValid = validateFullName();
     const isEmailValid = validateEmail();
     const isPhoneValid = validatePhone();
@@ -216,20 +289,18 @@ function handleFormSubmit(e) {
     const isExperienceValid = validateExperience();
     
     if (!isFullNameValid || !isEmailValid || !isPhoneValid || !isCourseValid || !isExperienceValid) {
-        alert('Please fix all errors before submitting');
+        showNotification('❌ Please fix all errors before submitting', 'error');
         return;
     }
     
-    // Collect dynamic fields
     const dynamicFields = [];
     const dynamicInputs = dynamicFieldsContainer.querySelectorAll('input[type="text"]');
-    dynamicInputs.forEach((input, index) => {
+    dynamicInputs.forEach((input) => {
         if (input.value.trim()) {
             dynamicFields.push(input.value.trim());
         }
     });
     
-    // Create submission object
     const submission = {
         id: Date.now(),
         fullName: fullNameInput.value.trim(),
@@ -237,45 +308,44 @@ function handleFormSubmit(e) {
         phone: phoneInput.value.trim(),
         course: courseSelect.value,
         experience: experienceSelect.value,
-        additionalInterests: dynamicFields,
+        skills: dynamicFields,
         timestamp: new Date().toLocaleString()
     };
     
-    // Save to localStorage
     saveSubmission(submission);
     
-    // Reset form
     form.reset();
     dynamicFieldsContainer.innerHTML = '';
     dynamicFieldCount = 0;
+    clearValidationStyles();
     
-    // Clear validation styles
-    document.querySelectorAll('.input-valid, .input-invalid').forEach(el => {
-        el.classList.remove('input-valid', 'input-invalid');
-    });
+    showNotification('✅ Registration Successful! Welcome to CRIMSON', 'success');
     
-    // Show success message
-    alert('✅ Registration successful! Your data has been saved.');
-    
-    // Reload submissions
-    loadSubmissions();
+    setTimeout(() => {
+        navigateTo('members');
+        loadSubmissions();
+    }, 1500);
 }
 
-// Save Submission to localStorage
+// ===== STORAGE FUNCTIONS =====
 function saveSubmission(submission) {
     let submissions = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
     submissions.push(submission);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(submissions));
 }
 
-// Load and Display Submissions
 function loadSubmissions() {
     const submissions = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
     
     submissionsContainer.innerHTML = '';
     
     if (submissions.length === 0) {
-        submissionsContainer.innerHTML = '<p class="empty-message">No registrations yet. Submit the form to see your data here.</p>';
+        submissionsContainer.innerHTML = `
+            <div class="empty-state">
+                <span class="empty-icon">👤</span>
+                <span>No members yet. Register to be part of CRIMSON elite!</span>
+            </div>
+        `;
         clearAllBtn.style.display = 'none';
         updateStatistics(submissions);
         return;
@@ -285,44 +355,48 @@ function loadSubmissions() {
     
     submissions.forEach(submission => {
         const card = document.createElement('div');
-        card.className = 'submission-card';
+        card.className = 'member-card';
         
-        const courseLabel = getCourseLabel(submission.course);
-        const experienceLabel = getExperienceLabel(submission.experience);
+        const courseLabel = COURSES_DATA[submission.course]?.name || submission.course;
+        const experienceLabel = submission.experience.charAt(0).toUpperCase() + submission.experience.slice(1);
         
-        let additionalHtml = '';
-        if (submission.additionalInterests && submission.additionalInterests.length > 0) {
-            additionalHtml = `
-                <p>
-                    <strong>Additional Interests:</strong>
-                    <span class="value">${submission.additionalInterests.join(', ')}</span>
-                </p>
+        let skillsHtml = '';
+        if (submission.skills && submission.skills.length > 0) {
+            skillsHtml = `
+                <div class="member-skills">
+                    <div class="member-skills-title">SKILLS & INTERESTS</div>
+                    <div class="skills-list">
+                        ${submission.skills.map(skill => `<span class="skill-badge">${skill}</span>`).join('')}
+                    </div>
+                </div>
             `;
         }
         
         card.innerHTML = `
-            <h3>📝 ${submission.fullName}</h3>
-            <p>
-                <strong>Email:</strong>
-                <span class="value">${submission.email}</span>
-            </p>
-            <p>
-                <strong>Phone:</strong>
-                <span class="value">${submission.phone}</span>
-            </p>
-            <p>
-                <strong>Course:</strong>
-                <span class="value">${courseLabel}</span>
-            </p>
-            <p>
-                <strong>Experience:</strong>
-                <span class="value">${experienceLabel}</span>
-            </p>
-            ${additionalHtml}
-            <p>
-                <strong>Registered:</strong>
-                <span class="value">${submission.timestamp}</span>
-            </p>
+            <h3>🌟 ${submission.fullName}</h3>
+            <div class="member-info">
+                <div class="member-info-row">
+                    <span class="member-info-label">EMAIL:</span>
+                    <span class="member-info-value">${submission.email}</span>
+                </div>
+                <div class="member-info-row">
+                    <span class="member-info-label">PHONE:</span>
+                    <span class="member-info-value">${submission.phone}</span>
+                </div>
+                <div class="member-info-row">
+                    <span class="member-info-label">COURSE:</span>
+                    <span class="member-info-value">${courseLabel}</span>
+                </div>
+                <div class="member-info-row">
+                    <span class="member-info-label">LEVEL:</span>
+                    <span class="member-info-value">${experienceLabel}</span>
+                </div>
+                <div class="member-info-row">
+                    <span class="member-info-label">JOINED:</span>
+                    <span class="member-info-value">${submission.timestamp}</span>
+                </div>
+                ${skillsHtml}
+            </div>
         `;
         
         submissionsContainer.appendChild(card);
@@ -331,66 +405,121 @@ function loadSubmissions() {
     updateStatistics(submissions);
 }
 
-// Helper Functions
-function getCourseLabel(value) {
-    const courses = {
-        'acting': 'Acting & Performance',
-        'filmmaking': 'Filmmaking & Cinematography',
-        'music': 'Music Production',
-        'dance': 'Dance & Choreography',
-        'comedy': 'Comedy & Improv',
-        'photography': 'Photography Essentials'
-    };
-    return courses[value] || value;
-}
-
-function getExperienceLabel(value) {
-    const experiences = {
-        'beginner': 'Beginner',
-        'intermediate': 'Intermediate',
-        'advanced': 'Advanced'
-    };
-    return experiences[value] || value;
-}
-
-// Clear All Data
-function clearAllData() {
-    if (confirm('⚠️ Are you sure you want to delete ALL registrations? This cannot be undone.')) {
-        localStorage.removeItem(STORAGE_KEY);
-        loadSubmissions();
-        showNotification('✅ All data has been cleared.');
-    }
-}
-
-// Update Statistics
+// ===== STATISTICS =====
 function updateStatistics(submissions) {
     if (submissions.length === 0) {
+        document.getElementById('totalMembers').textContent = '0';
+        document.getElementById('popularCourse').textContent = '-';
+        document.getElementById('topExperience').textContent = '-';
+        document.getElementById('totalSkills').textContent = '0';
         return;
     }
     
-    // Count by course
     const courseCounts = {};
     const experienceCounts = {};
+    let totalSkills = 0;
     
     submissions.forEach(sub => {
         courseCounts[sub.course] = (courseCounts[sub.course] || 0) + 1;
         experienceCounts[sub.experience] = (experienceCounts[sub.experience] || 0) + 1;
+        totalSkills += sub.skills ? sub.skills.length : 0;
     });
     
-    // Find most popular course
     const mostPopularCourse = Object.keys(courseCounts).reduce((a, b) =>
         courseCounts[a] > courseCounts[b] ? a : b
     );
     
-    // Update stat cards
-    const statCards = document.querySelectorAll('.stat-card');
-    if (statCards.length >= 3) {
-        statCards[0].querySelector('.stat-number').textContent = submissions.length;
-        statCards[1].querySelector('.stat-value').textContent = getCourseLabel(mostPopularCourse) + ' (' + courseCounts[mostPopularCourse] + ')';
-        
-        const expDistribution = Object.keys(experienceCounts)
-            .map(key => `${getExperienceLabel(key)}: ${experienceCounts[key]}`)
-            .join(' | ');
-        statCards[2].querySelector('.stat-value').textContent = expDistribution;
+    const topExperience = Object.keys(experienceCounts).reduce((a, b) =>
+        experienceCounts[a] > experienceCounts[b] ? a : b
+    );
+    
+    document.getElementById('totalMembers').textContent = submissions.length;
+    document.getElementById('popularCourse').textContent = `${COURSES_DATA[mostPopularCourse]?.name || mostPopularCourse} (${courseCounts[mostPopularCourse]})`;
+    document.getElementById('topExperience').textContent = topExperience.toUpperCase();
+    document.getElementById('totalSkills').textContent = totalSkills;
+    
+    // Generate charts
+    generateCourseChart(courseCounts);
+    generateExperienceChart(experienceCounts);
+}
+
+function generateCourseChart(courseCounts) {
+    const chartContainer = document.getElementById('courseChart');
+    chartContainer.innerHTML = '';
+    
+    Object.entries(courseCounts).forEach(([course, count]) => {
+        const bar = document.createElement('div');
+        bar.className = 'chart-bar';
+        bar.innerHTML = `
+            <div class="chart-bar-title">${COURSES_DATA[course]?.name?.split('&')[0].trim() || course}</div>
+            <div class="chart-bar-value">${count}</div>
+        `;
+        chartContainer.appendChild(bar);
+    });
+}
+
+function generateExperienceChart(experienceCounts) {
+    const chartContainer = document.getElementById('experienceChart');
+    chartContainer.innerHTML = '';
+    
+    Object.entries(experienceCounts).forEach(([exp, count]) => {
+        const bar = document.createElement('div');
+        bar.className = 'chart-bar';
+        bar.innerHTML = `
+            <div class="chart-bar-title">${exp.toUpperCase()}</div>
+            <div class="chart-bar-value">${count}</div>
+        `;
+        chartContainer.appendChild(bar);
+    });
+}
+
+// ===== COURSES PAGE GENERATION =====
+function generateCoursesPage() {
+    const coursesGrid = document.getElementById('detailedCoursesGrid');
+    coursesGrid.innerHTML = '';
+    
+    Object.entries(COURSES_DATA).forEach(([key, course]) => {
+        const card = document.createElement('div');
+        card.className = 'detailed-course-card';
+        card.innerHTML = `
+            <div class="detailed-course-header">${course.name.toUpperCase()}</div>
+            <div class="detailed-course-body">
+                <h3>Course Overview</h3>
+                <p>Master the art of ${course.name.toLowerCase()} with our comprehensive program designed for ${course.level.toLowerCase()} learners.</p>
+                <div class="course-duration">
+                    <strong>Duration:</strong>
+                    <span>${course.duration}</span>
+                </div>
+                <div class="course-level">
+                    <strong>Level:</strong>
+                    <span>${course.level}</span>
+                </div>
+            </div>
+        `;
+        coursesGrid.appendChild(card);
+    });
+}
+
+// ===== NOTIFICATIONS =====
+function showNotification(message, type = 'info') {
+    const container = document.getElementById('notificationContainer');
+    const notification = document.createElement('div');
+    notification.className = 'notification';
+    notification.textContent = message;
+    
+    container.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.style.opacity = '0';
+        setTimeout(() => notification.remove(), 300);
+    }, 3500);
+}
+
+// ===== CLEAR ALL DATA =====
+function clearAllData() {
+    if (confirm('⚠️ DELETE ALL DATA? This cannot be undone!')) {
+        localStorage.removeItem(STORAGE_KEY);
+        loadSubmissions();
+        showNotification('🗑️ All data has been cleared', 'info');
     }
 }

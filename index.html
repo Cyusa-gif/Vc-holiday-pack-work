@@ -3,130 +3,310 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Entertainment Course Registration | SEZERANO ALPHA</title>
+    <title>CRIMSON - Entertainment Courses | Elite Platform</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>🎭 Entertainment Course Registration</h1>
-            <p>SEZERANO ALPHA's Innovate Company Ltd</p>
-        </header>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">🎬</span>
+                <span class="logo-text">CRIMSON</span>
+            </div>
+            <div class="nav-menu">
+                <button class="nav-btn active" data-page="home">HOME</button>
+                <button class="nav-btn" data-page="register">REGISTER</button>
+                <button class="nav-btn" data-page="members">MEMBERS</button>
+                <button class="nav-btn" data-page="stats">ANALYTICS</button>
+                <button class="nav-btn" data-page="courses">COURSES</button>
+            </div>
+        </div>
+    </nav>
 
-        <main>
-            <section class="form-section">
-                <h2>Register Your Interest</h2>
-                <form id="registrationForm">
-                    <!-- Full Name -->
-                    <div class="form-group">
-                        <label for="fullName">Full Name *</label>
-                        <input 
-                            type="text" 
-                            id="fullName" 
-                            name="fullName" 
-                            placeholder="Enter your full name"
-                            required
-                        >
-                        <span class="error-message" id="fullNameError"></span>
+    <div class="app-container">
+        <!-- HOME PAGE -->
+        <section id="home-page" class="page active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1 class="hero-title">WELCOME TO CRIMSON</h1>
+                    <p class="hero-subtitle">Elite Entertainment & Performance Courses</p>
+                    <p class="hero-desc">Master the art of entertainment with world-class instructors and immersive learning experiences.</p>
+                    <button class="hero-btn" onclick="navigateTo('register')">START REGISTRATION</button>
+                </div>
+                <div class="hero-animation">
+                    <div class="pulse-circle"></div>
+                    <div class="pulse-circle"></div>
+                    <div class="pulse-circle"></div>
+                </div>
+            </div>
+
+            <!-- Featured Courses -->
+            <section class="featured-courses">
+                <h2 class="section-title">Featured Courses</h2>
+                <div class="courses-grid">
+                    <div class="course-card">
+                        <div class="course-badge">ACTING</div>
+                        <h3>Acting & Performance</h3>
+                        <p>Master the craft of professional acting with industry experts.</p>
+                        <div class="course-stats">
+                            <span>⭐ 4.9/5</span>
+                            <span>👥 1,250+ Students</span>
+                        </div>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-badge">FILM</div>
+                        <h3>Filmmaking & Cinematography</h3>
+                        <p>Create stunning visual stories with professional equipment.</p>
+                        <div class="course-stats">
+                            <span>⭐ 4.8/5</span>
+                            <span>👥 980+ Students</span>
+                        </div>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-badge">MUSIC</div>
+                        <h3>Music Production</h3>
+                        <p>Produce professional-grade music in a state-of-the-art studio.</p>
+                        <div class="course-stats">
+                            <span>⭐ 4.9/5</span>
+                            <span>👥 1,100+ Students</span>
+                        </div>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-badge">DANCE</div>
+                        <h3>Dance & Choreography</h3>
+                        <p>Express yourself through movement and professional dance training.</p>
+                        <div class="course-stats">
+                            <span>⭐ 4.7/5</span>
+                            <span>👥 850+ Students</span>
+                        </div>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-badge">COMEDY</div>
+                        <h3>Comedy & Improv</h3>
+                        <p>Develop comedic timing and improvisational performance skills.</p>
+                        <div class="course-stats">
+                            <span>⭐ 4.8/5</span>
+                            <span>👥 650+ Students</span>
+                        </div>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-badge">PHOTO</div>
+                        <h3>Photography Essentials</h3>
+                        <p>Capture stunning moments with professional photography techniques.</p>
+                        <div class="course-stats">
+                            <span>⭐ 4.9/5</span>
+                            <span>👥 1,320+ Students</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Benefits Section -->
+            <section class="benefits">
+                <h2 class="section-title">Why Choose CRIMSON?</h2>
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">🏆</div>
+                        <h3>Expert Instructors</h3>
+                        <p>Industry veterans with decades of experience</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">📚</div>
+                        <h3>Comprehensive Curriculum</h3>
+                        <p>From basics to advanced professional techniques</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">🎓</div>
+                        <h3>Certification</h3>
+                        <p>Earn recognized certificates upon completion</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">💼</div>
+                        <h3>Career Support</h3>
+                        <p>Job placement assistance and networking opportunities</p>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- REGISTRATION PAGE -->
+        <section id="register-page" class="page">
+            <div class="register-container">
+                <div class="register-header">
+                    <h1>JOIN CRIMSON ELITE</h1>
+                    <p>Complete your profile to start your journey</p>
+                </div>
+
+                <form id="registrationForm" class="registration-form">
+                    <div class="form-row">
+                        <div class="form-group full">
+                            <label for="fullName">Full Name *</label>
+                            <input 
+                                type="text" 
+                                id="fullName" 
+                                name="fullName" 
+                                placeholder="Your full name"
+                                required
+                            >
+                            <span class="error-message" id="fullNameError"></span>
+                        </div>
                     </div>
 
-                    <!-- Email -->
-                    <div class="form-group">
-                        <label for="email">Email Address *</label>
-                        <input 
-                            type="email" 
-                            id="email" 
-                            name="email" 
-                            placeholder="example@email.com"
-                            required
-                        >
-                        <span class="error-message" id="emailError"></span>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                name="email" 
+                                placeholder="your@email.com"
+                                required
+                            >
+                            <span class="error-message" id="emailError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input 
+                                type="tel" 
+                                id="phone" 
+                                name="phone" 
+                                placeholder="+1 (555) 123-4567"
+                                required
+                            >
+                            <span class="error-message" id="phoneError"></span>
+                        </div>
                     </div>
 
-                    <!-- Phone Number -->
-                    <div class="form-group">
-                        <label for="phone">Phone Number *</label>
-                        <input 
-                            type="tel" 
-                            id="phone" 
-                            name="phone" 
-                            placeholder="+1 (555) 123-4567"
-                            required
-                        >
-                        <span class="error-message" id="phoneError"></span>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="course">Select Course *</label>
+                            <select id="course" name="course" required>
+                                <option value="">Choose your course</option>
+                                <option value="acting">Acting & Performance</option>
+                                <option value="filmmaking">Filmmaking & Cinematography</option>
+                                <option value="music">Music Production</option>
+                                <option value="dance">Dance & Choreography</option>
+                                <option value="comedy">Comedy & Improv</option>
+                                <option value="photography">Photography Essentials</option>
+                            </select>
+                            <span class="error-message" id="courseError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="experience">Experience Level *</label>
+                            <select id="experience" name="experience" required>
+                                <option value="">Select level</option>
+                                <option value="beginner">Beginner</option>
+                                <option value="intermediate">Intermediate</option>
+                                <option value="advanced">Advanced</option>
+                            </select>
+                            <span class="error-message" id="experienceError"></span>
+                        </div>
                     </div>
 
-                    <!-- Course Selection -->
-                    <div class="form-group">
-                        <label for="course">Select Course *</label>
-                        <select id="course" name="course" required>
-                            <option value="">-- Select a Course --</option>
-                            <option value="acting">Acting & Performance</option>
-                            <option value="filmmaking">Filmmaking & Cinematography</option>
-                            <option value="music">Music Production</option>
-                            <option value="dance">Dance & Choreography</option>
-                            <option value="comedy">Comedy & Improv</option>
-                            <option value="photography">Photography Essentials</option>
-                        </select>
-                        <span class="error-message" id="courseError"></span>
+                    <div class="form-group full">
+                        <label>Additional Skills & Interests</label>
+                        <div class="skills-container" id="dynamicFieldsContainer"></div>
+                        <button type="button" id="addFieldBtn" class="btn-add-skill">+ Add Skill</button>
                     </div>
 
-                    <!-- Experience Level -->
-                    <div class="form-group">
-                        <label for="experience">Experience Level *</label>
-                        <select id="experience" name="experience" required>
-                            <option value="">-- Select Level --</option>
-                            <option value="beginner">Beginner</option>
-                            <option value="intermediate">Intermediate</option>
-                            <option value="advanced">Advanced</option>
-                        </select>
-                        <span class="error-message" id="experienceError"></span>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">REGISTER NOW</button>
+                        <button type="button" class="btn-secondary" onclick="navigateTo('home')">CANCEL</button>
                     </div>
-
-                    <!-- Add Dynamic Fields Button -->
-                    <div class="form-group">
-                        <button type="button" id="addFieldBtn" class="btn-secondary">+ Add Additional Interest</button>
-                        <div id="dynamicFieldsContainer"></div>
-                    </div>
-
-                    <!-- Submit Button -->
-                    <button type="submit" class="btn-primary">Register Now</button>
                 </form>
-            </section>
+            </div>
+        </section>
 
-            <!-- Submitted Data Display -->
-            <section class="submissions-section">
-                <h2>📋 Registered Participants</h2>
-                <div id="submissionsContainer" class="submissions-list">
-                    <p class="empty-message">No registrations yet. Submit the form to see your data here.</p>
+        <!-- MEMBERS PAGE -->
+        <section id="members-page" class="page">
+            <div class="members-container">
+                <div class="members-header">
+                    <h1>REGISTERED MEMBERS</h1>
+                    <p>Meet our elite community of learners</p>
                 </div>
-                <button id="clearAllBtn" class="btn-danger" style="display: none;">Clear All Data</button>
-            </section>
 
-            <!-- Statistics Section -->
-            <section class="stats-section" style="grid-column: 1 / -1;">
-                <h2>📊 Registration Statistics</h2>
-                <div id="statsContainer" class="stats-grid">
-                    <div class="stat-card">
-                        <div class="stat-number">0</div>
-                        <div class="stat-label">Total Registrations</div>
+                <div id="submissionsContainer" class="members-grid">
+                    <p class="empty-state">
+                        <span class="empty-icon">👤</span>
+                        <span>No members yet. Register to be part of CRIMSON!</span>
+                    </p>
+                </div>
+
+                <button id="clearAllBtn" class="btn-danger" style="display: none;">CLEAR ALL DATA</button>
+            </div>
+        </section>
+
+        <!-- STATISTICS PAGE -->
+        <section id="stats-page" class="page">
+            <div class="stats-container">
+                <div class="stats-header">
+                    <h1>ANALYTICS & INSIGHTS</h1>
+                    <p>Track your community growth and engagement</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card-large">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-number" id="totalMembers">0</div>
+                        <div class="stat-label">Total Members</div>
                     </div>
-                    <div class="stat-card">
-                        <div class="stat-label">Popular Course</div>
-                        <div class="stat-value">-</div>
+                    <div class="stat-card-large">
+                        <div class="stat-icon">🎓</div>
+                        <div class="stat-value" id="popularCourse">-</div>
+                        <div class="stat-label">Most Popular Course</div>
                     </div>
-                    <div class="stat-card">
-                        <div class="stat-label">Experience Distribution</div>
-                        <div class="stat-value">-</div>
+                    <div class="stat-card-large">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-value" id="topExperience">-</div>
+                        <div class="stat-label">Dominant Level</div>
+                    </div>
+                    <div class="stat-card-large">
+                        <div class="stat-icon">✨</div>
+                        <div class="stat-value" id="totalSkills">0</div>
+                        <div class="stat-label">Skills Collected</div>
                     </div>
                 </div>
-            </section>
-        </main>
 
-        <footer>
-            <p>&copy; 2026 SEZERANO ALPHA's Innovate Company Ltd | Git Learning Project</p>
-        </footer>
+                <div class="chart-container">
+                    <h2>Course Distribution</h2>
+                    <div id="courseChart" class="course-chart"></div>
+                </div>
+
+                <div class="chart-container">
+                    <h2>Experience Level Distribution</h2>
+                    <div id="experienceChart" class="experience-chart"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- COURSES PAGE -->
+        <section id="courses-page" class="page">
+            <div class="courses-container">
+                <div class="courses-header">
+                    <h1>ALL COURSES</h1>
+                    <p>Explore our comprehensive entertainment curriculum</p>
+                </div>
+
+                <div class="detailed-courses-grid" id="detailedCoursesGrid"></div>
+            </div>
+        </section>
     </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2026 CRIMSON | Elite Entertainment Academy | Powered by Git & Innovation</p>
+            <div class="footer-links">
+                <a href="#" onclick="navigateTo('home')">Home</a>
+                <a href="#" onclick="navigateTo('register')">Register</a>
+                <a href="#" onclick="navigateTo('members')">Members</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification System -->
+    <div id="notificationContainer" class="notification-container"></div>
 
     <script src="script.js"></script>
 </body>
